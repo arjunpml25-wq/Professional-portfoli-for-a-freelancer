@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Portfolio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body {
+  margin:0;
+  font-family: 'Segoe UI';
+  background: linear-gradient(135deg,#ff6ec4,#7873f5,#00d4ff);
+  color:white;
+}
+
+/* NAV */
+nav {
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(15px);
+}
+
+/* HERO */
+.hero {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.hero h1 {
+  font-size:3.5rem;
+  font-weight:bold;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+/* GLASS */
+.glass {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  padding:30px;
+  border-radius:20px;
+  margin-top:40px;
+  box-shadow:0 0 30px rgba(0,0,0,0.3);
+}
+
+/* GALLERY */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.gallery-item {
+  border-radius:15px;
+  overflow:hidden;
+  position:relative;
+}
+
+.gallery-item img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  transition:0.5s;
+}
+
+.gallery-item:hover img {
+  transform:scale(1.2);
+}
+
+.gallery-item::after {
+  content:"View Project";
+  position:absolute;
+  bottom:0;
+  width:100%;
+  background:rgba(0,0,0,0.6);
+  text-align:center;
+  padding:10px;
+  opacity:0;
+  transition:0.5s;
+}
+
+.gallery-item:hover::after {
+  opacity:1;
+}
+
+/* BUTTON */
+.active-btn {
+  background:#ff6ec4 !important;
+  border:none;
+}
+
+/* TESTIMONIAL */
+.testimonial {
+  text-align:center;
+  padding:60px;
+  font-size:20px;
+}
+
+/* CONTACT */
+input, textarea {
+  background:transparent !important;
+  color:white !important;
+  border:1px solid white !important;
+}
+
+/* ANIMATION */
+.fade {
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark fixed-top">
+<div class="container">
+<h3>🔥 Designer</h3>
+</div>
+</nav>
+
+<section class="hero">
+<h1 id="type"></h1>
+<p>Creative Graphic Designer</p>
+</section>
+
+<main class="container">
+
+<section class="glass fade">
+<h2>About Me</h2>
+<p>I design colorful, modern and premium graphics for brands.</p>
+
+<details>
+<summary>Skills</summary>
+<p>Photoshop</p>
+<progress value="90" max="100"></progress>
+<p>Illustrator</p>
+<progress value="85" max="100"></progress>
+</details>
+</section>
+
+<section class="fade">
+<h2 class="text-center mt-5">My Work</h2>
+
+<div class="text-center">
+<button class="btn btn-light active-btn" onclick="filter('all',this)">All</button>
+<button class="btn btn-outline-light" onclick="filter('logo',this)">Logo</button>
+<button class="btn btn-outline-light" onclick="filter('ui',this)">UI</button>
+</div>
+
+<div class="gallery mt-4">
+
+<div class="gallery-item logo">
+<img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=500&auto=format&fit=crop">
+</div>
+
+<div class="gallery-item ui">
+<img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=500&auto=format&fit=crop">
+</div>
+
+<div class="gallery-item logo">
+<img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=500&auto=format&fit=crop">
+</div>
+
+<div class="gallery-item ui">
+<img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=500&auto=format&fit=crop">
+</div>
+
+</div>
+</section>
+
+<section class="testimonial fade">
+<h2>Testimonials</h2>
+<p id="test">"Amazing work 🔥"</p>
+</section>
+
+<section class="glass fade">
+<h2>Contact</h2>
+<form onsubmit="send(event)">
+<input class="form-control mb-3" placeholder="Name" required>
+<input class="form-control mb-3" type="email" placeholder="Email" required>
+<textarea class="form-control mb-3" placeholder="Message" required></textarea>
+<button class="btn btn-light w-100">Send</button>
+</form>
+<p id="msg"></p>
+</section>
+
+</main>
+
+<script>
+
+// typing
+let t="Arjun Paliwal";let i=0;
+function type(){if(i<t.length){document.getElementById("type").innerHTML+=t.charAt(i);i++;setTimeout(type,100)}}
+type();
+
+// scroll
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".fade").forEach(el=>{
+if(el.getBoundingClientRect().top < window.innerHeight-100){
+el.classList.add("show");
+}
+})
+})
+
+// filter
+function filter(cat,btn){
+document.querySelectorAll("button").forEach(b=>b.classList.remove("active-btn"));
+btn.classList.add("active-btn");
+
+document.querySelectorAll(".gallery-item").forEach(i=>{
+i.style.display = (cat==='all'||i.classList.contains(cat)) ? "block":"none";
+})
+}
+
+// testimonial
+let arr=["Amazing work 🔥","Super creative 🎨","Highly recommended 💯"];
+let x=0;
+setInterval(()=>{
+x=(x+1)%arr.length;
+document.getElementById("test").innerText=arr[x];
+},2500);
+
+// form
+function send(e){
+e.preventDefault();
+document.getElementById("msg").innerText="Message Sent Successfully!";
+}
+
+</script>
+
+</body>
+</html>
